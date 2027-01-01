@@ -1,0 +1,36 @@
+AKG CLOUD - SETUP
+
+1. UPLOAD
+   Zip extract karke ye 5 files GitHub ke PRIVATE repo mein daalein (folder ke andar nahi).
+   Purani files ho to replace karein.
+
+2. TELEGRAM
+   Private channel mein bot ko Admin banayein: Post, Edit aur Delete Messages ON.
+   Channel mein koi message pin na karein; app apni akg_users.json pin karta hai.
+
+3. RENDER
+   New > Web Service > repo > Docker > Free.  (Purani service ho to kuch naya nahi banana.)
+   Environment variables:
+     API_ID, API_HASH      my.telegram.org se
+     BOT_TOKEN             @BotFather se
+     BIN_CHANNEL           channel ID, -100... wali
+     ALLOWED_USERS         aapki Telegram ID
+     ADMIN_EMAIL           admin login email
+     ADMIN_PASSWORD        lamba password
+     SECRET_KEY            lambi random string
+   Optional:
+     USER_QUOTA_GB         naye user ki limit (default 5)
+     BASE_URL              apna domain ho tabhi
+     FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_PROJECT_ID   (Google login)
+
+4. CHECK
+   https://<aapka-address>/health  -> "telegram_ready": true
+   Website par ADMIN_EMAIL aur ADMIN_PASSWORD se login karein.
+   API docs: https://<aapka-address>/docs
+
+5. GOOGLE LOGIN (optional)
+   Firebase console > Authentication > Sign-in method > Google ON.
+   Settings > Authorized domains mein apna Render domain jodein.
+
+LIMITS: ek file 2 GB. Render free par bandwidth kam hai aur server so jata hai.
+Sirf apni ya permission wali files upload karein.
